@@ -673,9 +673,11 @@ class AllInOneActivity : Activity(), EventHandler, OnSharedPreferenceChangeListe
             mMiniMonth?.setTranslationY(controlsOffset.toFloat())
             mCalendarsList?.setTranslationY(controlsOffset.toFloat())
             if (mVerticalControlsParams == null) {
-                mVerticalControlsParams = LayoutParams(
+                //---------rk modify---------
+                mVerticalControlsParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, mControlsAnimateHeight
-                ) as LinearLayout.LayoutParams?
+                )
+                //---------------------------
             }
             mVerticalControlsParams?.height = Math.max(0, mControlsAnimateHeight - controlsOffset)
             mMiniMonthContainer?.setLayoutParams(mVerticalControlsParams)
